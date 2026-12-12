@@ -1,0 +1,2094 @@
+(std_py) haruki@haruki-pc:~$ cd ~/WebGLMultiplayer
+(std_py) haruki@haruki-pc:~/WebGLMultiplayer$ node server.js
+--------------------------------
+Harukun Multiplayer
+http://localhost:3000
+ワールド保存先: /home/haruki/WebGLMultiplayer/worlds/worlds.json
+--------------------------------
+接続: vIZyocVec3z_ScRbAAAA
+接続: GtVirH1MRWdag-O4AAAB
+切断: GtVirH1MRWdag-O4AAAB
+切断: vIZyocVec3z_ScRbAAAA
+^C
+(std_py) haruki@haruki-pc:~/WebGLMultiplayer$ cd ~/tetete-haruki
+(std_py) haruki@haruki-pc:~/tetete-haruki$ export FLASK_SECRET_KEY="$(python -c 'import secrets; print(secrets.token_hex(32))')"
+(std_py) haruki@haruki-pc:~/tetete-haruki$ python -c 'import secrets; print(secrets.token_hex(32))'
+ce4401d569cb0542f7a3bc256d86dd5af18062d431f86125b9f24110988805c5
+(std_py) haruki@haruki-pc:~/tetete-haruki$ export FLASK_SECRET_KEY="$(python -c 'import secrets; print(secrets.token_hex(32))')"
+(std_py) haruki@haruki-pc:~/tetete-haruki$ export FLASK_SECRET_KEY="$(python -c 'import secrets; print(secrets.token_hex(32))')"
+(std_py) haruki@haruki-pc:~/tetete-haruki$ if [ -n "$FLASK_SECRET_KEY" ]; then echo "秘密鍵 OK"; else echo "未設定"; fi
+秘密鍵 OK
+(std_py) haruki@haruki-pc:~/tetete-haruki$ python app.py
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://100.64.1.212:5000
+Press CTRL+C to quit
+100.64.1.212 - - [13/Dec/2026 06:19:07] "GET / HTTP/1.1" 200 -
+100.64.1.212 - - [13/Dec/2026 06:19:07] "GET /favicon.ico HTTP/1.1" 404 -
+192.168.122.1 - - [13/Dec/2026 06:19:19] "GET / HTTP/1.1" 200 -
+192.168.122.1 - - [13/Dec/2026 06:19:19] "GET /favicon.ico HTTP/1.1" 404 -
+192.168.122.1 - - [13/Dec/2026 06:19:25] "POST /verify HTTP/1.1" 500 -
+^C(std_py) haruki@haruki-pc:~/tetete-harukiexport RECAPTCHA_SECRET_KEY='6LeetUUuAAAAAAkkUv6WCi15cJ5hA5biE7yQx6vn'
+(std_py) haruki@haruki-pc:~/tetete-haruki$ if [ -n "$RECAPTCHA_SECRET_KEY" ]; then
+    echo "reCAPTCHA SECRET KEY: OK"
+else
+    echo "未設定"
+fi
+reCAPTCHA SECRET KEY: OK
+(std_py) haruki@haruki-pc:~/tetete-haruki$ python app.py
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://100.64.1.212:5000
+Press CTRL+C to quit
+192.168.122.1 - - [13/Dec/2026 06:25:00] "GET / HTTP/1.1" 200 -
+192.168.122.1 - - [13/Dec/2026 06:25:05] "POST /verify HTTP/1.1" 302 -
+192.168.122.1 - - [13/Dec/2026 06:25:05] "GET /verify.html HTTP/1.1" 200 -
+192.168.122.1 - - [13/Dec/2026 06:25:38] "GET /download/tetete-haruki HTTP/1.1" 304 -
+^C(std_py) haruki@haruki-pc:~/tetete-harukils -lh ~/tetete-haruki/templates/static/download/d/
+total 32K
+-rwxrwxr-x 1 haruki haruki 32K Dec 12 12:42 tetete-haruki
+(std_py) haruki@haruki-pc:~/tetete-haruki$ ~/tetete-haruki/templates/static/download/tetete-haruki
+(std_py) haruki@haruki-pc:~/tetete-haruki$ cd "/home/haruki/haruki 660"
+(std_py) haruki@haruki-pc:~/haruki 660$ ls -la
+total 16
+drwxrwxr-x   2 haruki haruki 4096 Dec 13 07:04 .
+drwxr-x---+ 82 haruki haruki 4096 Dec 13 06:48 ..
+-rw-rw-r--   1 haruki haruki 2032 Dec 13 06:47 style.css
+-rw-rw-r--   1 haruki haruki 1050 Dec 13 07:04 tyyty.html
+(std_py) haruki@haruki-pc:~/haruki 660$ cd "/home/haruki/haruki 660"
+cat tyyty.html
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>はるき動物園</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>🐘 はるき動物園 🦁</h1>
+        <p>みんなで楽しもう！</p>
+    </header>
+
+    <main>
+        <div class="grid">
+
+            <div class="card">
+                <h2>🐘 ぞうに会おう！</h2>
+                <p>大きなぞうを見てみよう！</p>
+            </div>
+
+            <div class="card">
+                <h2>🦁 ライオンに会おう！</h2>
+                <p>かっこいいライオンに会えるよ！</p>
+            </div>
+
+            <div class="card">
+                <h2>🐼 みんな仲良し！</h2>
+                <p>ぜひ来てくださいね！</p>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        © はるき動物園 2026
+    </footer>
+
+</body>
+</html>
+
+(std_py) haruki@haruki-pc:~/haruki 660$ cd "/home/haruki/haruki 660"
+python3 -m http.server 8000 --bind 0.0.0.0
+Serving HTTP on 0.0.0.0 port 8000 (http://0.0.0.0:8000/) ...
+^C
+Keyboard interrupt received, exiting.
+(std_py) haruki@haruki-pc:~/haruki 660$ python3 -m http.server 8000 --bind 0.0.0.0
+Serving HTTP on 0.0.0.0 port 8000 (http://0.0.0.0:8000/) ...
+^C
+Keyboard interrupt received, exiting.
+(std_py) haruki@haruki-pc:~/haruki 660$ 
+(std_py) haruki@haruki-pc:~/haruki 660$ hostname -I
+100.64.1.212 10.0.3.1 192.168.122.1 fc42:5009:ba4b:5ab0::1 
+(std_py) haruki@haruki-pc:~/haruki 660$ python3 -m http.server 8000 --bind 0.0.0.0
+Serving HTTP on 0.0.0.0 port 8000 (http://0.0.0.0:8000/) ...
+100.64.1.212 - - [13/Dec/2026 07:23:20] "GET /index.html HTTP/1.1" 200 -
+100.64.1.212 - - [13/Dec/2026 07:23:20] "GET /style.css HTTP/1.1" 200 -
+100.64.1.212 - - [13/Dec/2026 07:23:20] code 404, message File not found
+100.64.1.212 - - [13/Dec/2026 07:23:20] "GET /favicon.ico HTTP/1.1" 404 -
+100.64.1.19 - - [13/Dec/2026 07:24:41] "GET / HTTP/1.1" 200 -
+100.64.1.19 - - [13/Dec/2026 07:24:41] "GET /style.css HTTP/1.1" 200 -
+100.64.1.19 - - [13/Dec/2026 07:24:41] code 404, message File not found
+100.64.1.19 - - [13/Dec/2026 07:24:41] "GET /favicon.ico HTTP/1.1" 404 -
+100.64.1.212 - - [13/Dec/2026 07:44:00] "GET /index.html HTTP/1.1" 200 -
+100.64.1.212 - - [13/Dec/2026 07:44:00] "GET /style.css HTTP/1.1" 304 -
+100.64.1.212 - - [13/Dec/2026 07:44:00] "GET /zoo.mp4 HTTP/1.1" 200 -
+100.64.1.212 - - [13/Dec/2026 07:44:05] code 404, message File not found
+100.64.1.212 - - [13/Dec/2026 07:44:05] "GET /favicon.ico HTTP/1.1" 404 -
+100.64.1.212 - - [13/Dec/2026 07:45:25] "GET /index.html HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('100.64.1.212', 49526)
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/http/server.py", line 1422, in finish_request
+    self.RequestHandlerClass(request, client_address, self,
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                             directory=args.directory)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/http/server.py", line 732, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 496, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 484, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 739, in do_GET
+    self.copyfile(f, self.wfile)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/http/server.py", line 942, in copyfile
+    shutil.copyfileobj(source, outputfile)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/shutil.py", line 257, in copyfileobj
+    fdst_write(buf)
+    ~~~~~~~~~~^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+----------------------------------------
+100.64.1.212 - - [13/Dec/2026 07:45:25] "GET /zoo.mp4 HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('100.64.1.212', 43956)
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/http/server.py", line 1422, in finish_request
+    self.RequestHandlerClass(request, client_address, self,
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                             directory=args.directory)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/http/server.py", line 732, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 496, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 484, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 739, in do_GET
+    self.copyfile(f, self.wfile)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/http/server.py", line 942, in copyfile
+    shutil.copyfileobj(source, outputfile)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/shutil.py", line 257, in copyfileobj
+    fdst_write(buf)
+    ~~~~~~~~~~^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+----------------------------------------
+100.64.1.212 - - [13/Dec/2026 07:45:58] code 404, message File not found
+100.64.1.212 - - [13/Dec/2026 07:45:58] "GET /favicon.ico HTTP/1.1" 404 -
+100.64.1.212 - - [13/Dec/2026 07:45:58] "GET /zoo.mp4 HTTP/1.1" 200 -
+^C
+Keyboard interrupt received, exiting.
+(std_py) haruki@haruki-pc:~/haruki 660$ cd ~/WebGLMultiplayer
+(std_py) haruki@haruki-pc:~/WebGLMultiplayer$ node server.js
+--------------------------------
+Harukun Multiplayer
+http://localhost:3000
+ワールド保存先: /home/haruki/WebGLMultiplayer/worlds/worlds.json
+--------------------------------
+接続: hlm_aEJQen98NMDkAAAA
+^C
+(std_py) haruki@haruki-pc:~/WebGLMultiplayer$ cat public/index.html
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harukun Multiplayer</title>
+
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#1677e8">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eaf4ff;
+    color: #17324d;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    border: 0;
+    border-radius: 9px;
+    padding: 11px 15px;
+    color: white;
+    background: #1677e8;
+    cursor: pointer;
+}
+
+button:hover {
+    filter: brightness(.92);
+}
+
+input, select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #b7cce2;
+    border-radius: 8px;
+    background: white;
+}
+
+header {
+    padding: 17px 22px;
+    color: white;
+    background: linear-gradient(110deg, #0866c5, #36a4ef);
+    box-shadow: 0 3px 12px #0002;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 22px;
+}
+
+header p {
+    margin: 5px 0 0;
+    opacity: .9;
+}
+
+main {
+    width: min(100% - 28px, 1000px);
+    margin: 22px auto;
+}
+
+.panel {
+    margin-bottom: 18px;
+    padding: 20px;
+    border: 1px solid #d1e2f5;
+    border-radius: 15px;
+    background: white;
+    box-shadow: 0 5px 18px #1c5b8a0d;
+}
+
+.panel h2 {
+    margin-top: 0;
+    color: #1268c4;
+}
+
+.field {
+    display: grid;
+    gap: 6px;
+    margin: 12px 0;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.row > * {
+    flex: 1;
+}
+
+.world-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 10px 0;
+    padding: 14px;
+    border: 1px solid #d5e5f5;
+    border-radius: 11px;
+    background: #f7fbff;
+}
+
+.world-card h3 {
+    margin: 0 0 5px;
+}
+
+.world-card p {
+    margin: 3px 0;
+    color: #61758a;
+    font-size: 13px;
+}
+
+.world-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.danger {
+    background: #d94343;
+}
+
+.secondary {
+    background: #607d98;
+}
+
+.green {
+    background: #159447;
+}
+
+#menu {
+    display: block;
+}
+
+#game {
+    display: none;
+}
+
+#gameCanvas {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+}
+
+#gameCanvas canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+#hud {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 5;
+    padding: 11px 14px;
+    border-radius: 10px;
+    color: white;
+    background: #0009;
+    pointer-events: none;
+}
+
+#gameButtons {
+    position: fixed;
+    right: 12px;
+    bottom: 15px;
+    z-index: 8;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#gameButtons button {
+    min-width: 135px;
+}
+
+#controls {
+    position: fixed;
+    left: 12px;
+    bottom: 15px;
+    z-index: 8;
+    display: grid;
+    grid-template-columns: repeat(3, 46px);
+    gap: 4px;
+}
+
+#controls button {
+    width: 46px;
+    height: 43px;
+    padding: 0;
+    background: #1268cbdc;
+    touch-action: none;
+}
+
+#controls button:nth-child(1) {
+    grid-column: 2;
+}
+
+#controls button:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+#controls button:nth-child(3) {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+#controls button:nth-child(4) {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+#inventory {
+    display: none;
+    position: fixed;
+    z-index: 20;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(94vw, 600px);
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 17px;
+    border-radius: 15px;
+    background: #eff6ff;
+    box-shadow: 0 10px 40px #0008;
+}
+
+#inventory h2 {
+    color: #1268c4;
+}
+
+#categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 12px 0;
+}
+
+#categories button {
+    padding: 8px 10px;
+    font-size: 13px;
+}
+
+#categories button.active {
+    background: #064b9c;
+}
+
+#items {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 7px;
+}
+
+.item, .slot {
+    min-width: 0;
+    min-height: 48px;
+    padding: 7px 3px;
+    color: #17324d;
+    background: white;
+    border: 2px solid #c8dced;
+    border-radius: 8px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.item:hover {
+    border-color: #1677e8;
+}
+
+#slots {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 4px;
+}
+
+.slot.selected {
+    border-color: #1677e8;
+    background: #d8ebff;
+}
+
+#message {
+    min-height: 20px;
+    color: #1268c4;
+}
+
+@media(max-width: 600px) {
+    .panel {
+        padding: 14px;
+    }
+
+    .world-card {
+        align-items: flex-start;
+    }
+
+    .world-actions {
+        width: 100%;
+    }
+
+    #items {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    #inventory {
+        padding: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Harukun Multiplayer</h1>
+    <p>ワールドを作って、みんなで冒険しよう！</p>
+</header>
+
+<main id="menu">
+
+    <section class="panel">
+        <h2>プレイヤー設定</h2>
+
+        <div class="field">
+            <label for="playerName">プレイヤー名</label>
+            <input id="playerName" maxlength="16" value="Haruki0616">
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>新しいワールドを作成</h2>
+
+        <div class="field">
+            <label for="worldName">ワールド名</label>
+            <input id="worldName" maxlength="30"
+                   placeholder="ぼくのワールド">
+        </div>
+
+        <div class="field">
+            <label for="terrain">地形タイプ</label>
+            <select id="terrain">
+                <option value="flat">平原ワールド</option>
+                <option value="mixed" selected>
+                    自然ワールド（山・森・平原）
+                </option>
+                <option value="island">島ワールド</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="worldSize">ワールドサイズ</label>
+            <select id="worldSize">
+                <option value="64">小（64 × 64）</option>
+                <option value="128" selected>中（128 × 128）</option>
+                <option value="256">大（256 × 256）</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="seed">シード値（空欄ならランダム）</label>
+            <input id="seed" placeholder="例：12345">
+        </div>
+
+        <button id="createWorld" class="green">
+            ＋ ワールドを作成
+        </button>
+
+        <p id="createMessage"></p>
+    </section>
+
+    <section class="panel">
+        <div class="row" style="align-items:center">
+            <h2 style="flex:1">ワールド一覧</h2>
+            <button id="refreshWorlds" class="secondary">
+                更新
+            </button>
+        </div>
+
+        <div id="worldList">読み込み中...</div>
+    </section>
+
+</main>
+
+<section id="game">
+
+    <div id="gameCanvas"></div>
+
+    <div id="hud">
+        <div id="currentWorld">ワールド</div>
+        <div id="currentPlayer">プレイヤー</div>
+        <div id="playerCount">プレイヤー: 0人</div>
+    </div>
+
+    <div id="controls">
+        <button data-key="w">▲</button>
+        <button data-key="a">◀</button>
+        <button data-key="s">▼</button>
+        <button data-key="d">▶</button>
+    </div>
+
+    <div id="gameButtons">
+        <button id="placeButton" class="green">
+            ブロック設置
+        </button>
+
+        <button id="inventoryButton">
+            インベントリ (E)
+        </button>
+
+        <button id="backButton" class="secondary">
+            ワールド一覧へ
+        </button>
+    </div>
+
+</section>
+
+<div id="inventory">
+
+    <div class="row" style="align-items:center">
+        <h2 style="flex:1">クリエイティブインベントリ</h2>
+        <button id="closeInventory" class="danger">閉じる</button>
+    </div>
+
+    <p>アイテムをクリックすると64個追加されるよ！</p>
+
+    <div id="categories">
+        <button data-category="all" class="active">すべて</button>
+        <button data-category="blocks">ブロック</button>
+        <button data-category="nature">自然</button>
+        <button data-category="decoration">装飾</button>
+        <button data-category="items">アイテム</button>
+    </div>
+
+    <div id="items"></div>
+
+    <h3>持ち物・ホットバー</h3>
+
+    <div id="slots"></div>
+
+    <p id="message"></p>
+
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+
+// ========================================
+// 基本設定
+// ========================================
+
+const socket = io();
+
+const menu = document.getElementById("menu");
+const game = document.getElementById("game");
+const worldList = document.getElementById("worldList");
+
+let currentWorld = null;
+let myPlayer = null;
+let joined = false;
+let inventoryOpen = false;
+let selectedSlot = 0;
+let requestCounter = 0;
+let lastMoveTime = 0;
+
+let selectedCategory = "all";
+
+const players = {};
+const meshes = {};
+const placedBlocks = {};
+const pending = {};
+const inventory = Array(36).fill(null);
+const keys = {};
+
+let facing = { x: 0, z: -1 };
+
+
+// ========================================
+// アイテム一覧
+// ========================================
+
+const itemData = [
+
+    // ブロック
+    { id: "grass", name: "草ブロック", category: "blocks" },
+    { id: "dirt", name: "土", category: "blocks" },
+    { id: "stone", name: "石", category: "blocks" },
+    { id: "wood", name: "木材", category: "blocks" },
+    { id: "brick", name: "レンガ", category: "blocks" },
+    { id: "sand", name: "砂", category: "blocks" },
+    { id: "glass", name: "ガラス", category: "blocks" },
+    { id: "water", name: "水ブロック", category: "blocks" },
+    { id: "snow", name: "雪", category: "blocks" },
+    { id: "cobble", name: "丸石", category: "blocks" },
+
+    // 自然
+    { id: "flower", name: "花", category: "nature" },
+    { id: "tree", name: "木", category: "nature" },
+    { id: "leaves", name: "葉っぱ", category: "nature" },
+    { id: "cactus", name: "サボテン", category: "nature" },
+    { id: "mushroom", name: "キノコ", category: "nature" },
+    { id: "wheat", name: "小麦", category: "nature" },
+    { id: "waterlily", name: "スイレン", category: "nature" },
+
+    // 装飾
+    { id: "torch", name: "たいまつ", category: "decoration" },
+    { id: "lantern", name: "ランタン", category: "decoration" },
+    { id: "painting", name: "絵画", category: "decoration" },
+    { id: "flowerpot", name: "植木鉢", category: "decoration" },
+    { id: "bell", name: "ベル", category: "decoration" },
+
+    // アイテム
+    { id: "apple", name: "リンゴ", category: "items" },
+    { id: "bread", name: "パン", category: "items" },
+    { id: "diamond", name: "ダイヤモンド", category: "items" },
+    { id: "gold", name: "金", category: "items" },
+    { id: "iron", name: "鉄", category: "items" },
+    { id: "book", name: "本", category: "items" },
+    { id: "compass", name: "コンパス", category: "items" },
+    { id: "key", name: "鍵", category: "items" }
+
+];
+
+
+// ========================================
+// 設置可能ブロックの色
+// ========================================
+
+const blockColors = {
+    grass: 0x55aa44,
+    dirt: 0x8b5a2b,
+    stone: 0x888888,
+    wood: 0x996633,
+    brick: 0xaa5544,
+    sand: 0xe8d28a,
+    glass: 0x88ddff,
+    water: 0x2277dd,
+    snow: 0xffffff,
+    cobble: 0x666666
+};
+
+
+// ========================================
+// API
+// ========================================
+
+async function api(url, options = {}) {
+
+    const response = await fetch(url, {
+        ...options,
+        headers: {
+            "Content-Type": "application/json",
+            ...(options.headers || {})
+        }
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.error || "通信に失敗しました。");
+    }
+
+    return data;
+}
+
+
+// ========================================
+// ワールド管理
+// ========================================
+
+function terrainName(type) {
+
+    return {
+        flat: "平原",
+        mixed: "自然",
+        island: "島"
+    }[type] || type;
+
+}
+
+
+async function loadWorlds() {
+
+    worldList.textContent = "読み込み中...";
+
+    try {
+
+        const worlds = await api("/api/worlds");
+
+        worldList.innerHTML = "";
+
+        if (worlds.length === 0) {
+
+            worldList.textContent =
+                "まだワールドがありません。新しいワールドを作ってね！";
+
+            return;
+        }
+
+        worlds.forEach(world => {
+
+            const card = document.createElement("div");
+            card.className = "world-card";
+
+            const info = document.createElement("div");
+
+            const title = document.createElement("h3");
+            title.textContent = world.name;
+
+            const details = document.createElement("p");
+
+            details.textContent =
+                terrainName(world.terrain) +
+                " / " +
+                world.size +
+                " × " +
+                world.size;
+
+            const seed = document.createElement("p");
+            seed.textContent = "シード: " + world.seed;
+
+            info.append(title, details, seed);
+
+            const actions = document.createElement("div");
+            actions.className = "world-actions";
+
+            const play = document.createElement("button");
+            play.textContent = "プレイ";
+
+            play.addEventListener("click", () => {
+                joinWorld(world);
+            });
+
+            const rename = document.createElement("button");
+            rename.textContent = "名前変更";
+            rename.className = "secondary";
+
+            rename.addEventListener("click", () => {
+                renameWorld(world);
+            });
+
+            const remove = document.createElement("button");
+            remove.textContent = "削除";
+            remove.className = "danger";
+
+            remove.addEventListener("click", () => {
+                deleteWorld(world);
+            });
+
+            actions.append(play, rename, remove);
+            card.append(info, actions);
+
+            worldList.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        worldList.textContent = error.message;
+
+    }
+
+}
+
+
+document.getElementById("refreshWorlds")
+    .addEventListener("click", loadWorlds);
+
+
+// ワールド作成
+
+document.getElementById("createWorld")
+    .addEventListener("click", async () => {
+
+        const message =
+            document.getElementById("createMessage");
+
+        try {
+
+            const name =
+                document.getElementById("worldName").value.trim() ||
+                "新しいワールド";
+
+            await api("/api/worlds", {
+
+                method: "POST",
+
+                body: JSON.stringify({
+
+                    name,
+
+                    terrain:
+                        document.getElementById("terrain").value,
+
+                    size:
+                        Number(document.getElementById("worldSize").value),
+
+                    seed:
+                        document.getElementById("seed").value.trim()
+
+                })
+
+            });
+
+            message.textContent = "ワールドを作成しました！";
+
+            document.getElementById("worldName").value = "";
+            document.getElementById("seed").value = "";
+
+            loadWorlds();
+
+        } catch (error) {
+
+            message.textContent = error.message;
+
+        }
+
+    });
+
+
+// 名前変更
+
+async function renameWorld(world) {
+
+    const name = prompt(
+        "新しいワールド名を入力してね。",
+        world.name
+    );
+
+    if (name === null) return;
+
+    try {
+
+        await api(
+            "/api/worlds/" + encodeURIComponent(world.id),
+            {
+                method: "PATCH",
+                body: JSON.stringify({ name })
+            }
+        );
+
+        loadWorlds();
+
+    } catch (error) {
+
+        alert(error.message);
+
+    }
+
+}
+
+
+// ワールド削除
+
+async function deleteWorld(world) {
+
+    if (!confirm("「" + world.name + "」を削除しますか？")) {
+        return;
+    }
+
+    try {
+
+        await api(
+            "/api/worlds/" + encodeURIComponent(world.id),
+            {
+                method: "DELETE"
+            }
+        );
+
+        loadWorlds();
+
+    } catch (error) {
+
+        alert(error.message);
+
+    }
+
+}
+
+
+// ========================================
+// ワールド参加
+// ========================================
+
+function joinWorld(world) {
+
+    const name =
+        document.getElementById("playerName").value.trim() ||
+        "Player";
+
+    if (!socket.connected) {
+
+        alert("サーバーに接続できません。");
+        return;
+
+    }
+
+    currentWorld = world;
+
+    socket.emit("joinWorld", {
+        worldId: world.id,
+        name
+    });
+
+}
+
+
+// ========================================
+// Socket.IO
+// ========================================
+
+socket.on("connect", () => {
+
+    console.log("サーバー接続:", socket.id);
+
+});
+
+socket.on("connect_error", error => {
+
+    console.error("接続エラー:", error.message);
+
+});
+
+socket.on("gameError", message => {
+
+    alert(message);
+
+});
+
+socket.on("worldDeleted", () => {
+
+    leaveGame();
+
+    alert("このワールドは削除されました。");
+
+});
+
+
+// ワールドデータ受信
+
+socket.on("worldState", state => {
+
+    currentWorld = state.world;
+
+    menu.style.display = "none";
+    game.style.display = "block";
+
+    document.getElementById("currentWorld").textContent =
+        "ワールド: " + currentWorld.name;
+
+    document.getElementById("currentPlayer").textContent =
+        "プレイヤー: " +
+        (document.getElementById("playerName").value || "Player");
+
+    joined = true;
+
+    resetScene();
+
+    buildTerrain(currentWorld);
+
+    Object.values(state.blocks || {}).forEach(createWorldBlock);
+
+    Object.values(state.players || {}).forEach(addPlayer);
+
+    renderInventory();
+
+});
+
+socket.on("playerJoined", addPlayer);
+
+
+// 他のプレイヤーの移動
+
+socket.on("playerMoved", player => {
+
+    const mesh = meshes[player.id];
+
+    if (!mesh) return;
+
+    mesh.position.set(
+        player.x,
+        terrainHeight(player.x, player.z),
+        player.z
+    );
+
+});
+
+
+// プレイヤー退出
+
+socket.on("playerLeft", id => {
+
+    if (meshes[id]) {
+
+        scene.remove(meshes[id]);
+
+        delete meshes[id];
+
+    }
+
+    delete players[id];
+
+    updatePlayerCount();
+
+});
+
+
+// ブロック設置通知
+
+socket.on("blockPlaced", block => {
+
+    createWorldBlock(block);
+
+    if (
+        block.owner === socket.id &&
+        pending[block.requestId]
+    ) {
+
+        const request = pending[block.requestId];
+
+        delete pending[block.requestId];
+
+        const item = inventory[request.slot];
+
+        if (item && item.id === request.blockId) {
+
+            item.count--;
+
+            if (item.count <= 0) {
+                inventory[request.slot] = null;
+            }
+
+            renderInventory();
+
+        }
+
+    }
+
+});
+
+
+// ========================================
+// ワールドを退出
+// ========================================
+
+function leaveGame() {
+
+    joined = false;
+    inventoryOpen = false;
+
+    game.style.display = "none";
+    menu.style.display = "block";
+
+    document.getElementById("inventory").style.display = "none";
+
+    resetScene();
+
+    currentWorld = null;
+    myPlayer = null;
+
+    loadWorlds();
+
+}
+
+document.getElementById("backButton")
+    .addEventListener("click", leaveGame);
+
+
+// ========================================
+// Three.js
+// ========================================
+
+let scene;
+let camera;
+let renderer;
+
+
+function resetScene() {
+
+    if (renderer) {
+
+        renderer.dispose();
+        renderer.domElement.remove();
+
+    }
+
+    scene = new THREE.Scene();
+
+    scene.background = new THREE.Color(0x87ceeb);
+
+    camera = new THREE.PerspectiveCamera(
+        70,
+        window.innerWidth / window.innerHeight,
+        0.1,
+        1000
+    );
+
+    renderer = new THREE.WebGLRenderer({
+        antialias: true
+    });
+
+    renderer.setSize(
+        window.innerWidth,
+        window.innerHeight
+    );
+
+    renderer.setPixelRatio(
+        Math.min(window.devicePixelRatio, 2)
+    );
+
+    document.getElementById("gameCanvas").innerHTML = "";
+
+    document.getElementById("gameCanvas")
+        .appendChild(renderer.domElement);
+
+    scene.add(
+        new THREE.AmbientLight(0xffffff, 0.75)
+    );
+
+    const sun = new THREE.DirectionalLight(
+        0xffffff,
+        0.8
+    );
+
+    sun.position.set(20, 40, 20);
+
+    scene.add(sun);
+
+    camera.position.set(0, 8, 10);
+
+    camera.lookAt(0, 0, 0);
+
+    Object.keys(meshes).forEach(id => delete meshes[id]);
+
+    Object.keys(placedBlocks).forEach(id => {
+        delete placedBlocks[id];
+    });
+
+    Object.keys(players).forEach(id => delete players[id]);
+
+    myPlayer = null;
+
+}
+
+
+// ========================================
+// 地形生成
+// ========================================
+
+function terrainHeight(x, z) {
+
+    if (!currentWorld || currentWorld.terrain === "flat") {
+        return 0;
+    }
+
+    const offset =
+        ((Number(currentWorld.seed) || 1) % 10000) / 1000;
+
+    let height =
+        Math.sin((x + offset) * 0.13) * 2 +
+        Math.cos((z - offset) * 0.11) * 2 +
+        Math.sin((x + z + offset) * 0.07) * 1.5;
+
+    if (currentWorld.terrain === "island") {
+
+        const half = currentWorld.size / 2;
+
+        const distance = Math.sqrt(x * x + z * z);
+
+        const edge = Math.max(
+            0,
+            1 - distance / (half * 0.9)
+        );
+
+        height = height * edge - (1 - edge) * 5;
+
+    }
+
+    return Math.max(-5, Math.min(8, Math.round(height)));
+
+}
+
+
+function buildTerrain(world) {
+
+    const size = world.size;
+    const half = size / 2;
+
+    const geometry = new THREE.BufferGeometry();
+
+    const vertices = [];
+    const colors = [];
+    const indices = [];
+
+    for (let z = 0; z <= size; z++) {
+
+        for (let x = 0; x <= size; x++) {
+
+            const worldX = x - half;
+            const worldZ = z - half;
+
+            const height = terrainHeight(worldX, worldZ);
+
+            vertices.push(
+                worldX,
+                height,
+                worldZ
+            );
+
+            let color;
+
+            if (height < -1) {
+
+                color = [0.15, 0.35, 0.65];
+
+            } else if (height >= 5) {
+
+                color = [0.85, 0.85, 0.82];
+
+            } else if (height >= 3) {
+
+                color = [0.35, 0.42, 0.28];
+
+            } else {
+
+                color = [0.28, 0.62, 0.27];
+
+            }
+
+            colors.push(...color);
+
+        }
+
+    }
+
+    for (let z = 0; z < size; z++) {
+
+        for (let x = 0; x < size; x++) {
+
+            const a = z * (size + 1) + x;
+            const b = a + 1;
+            const c = a + size + 1;
+            const d = c + 1;
+
+            indices.push(a, c, b, b, c, d);
+
+        }
+
+    }
+
+    geometry.setAttribute(
+        "position",
+        new THREE.Float32BufferAttribute(vertices, 3)
+    );
+
+    geometry.setAttribute(
+        "color",
+        new THREE.Float32BufferAttribute(colors, 3)
+    );
+
+    geometry.setIndex(indices);
+
+    geometry.computeVertexNormals();
+
+    const ground = new THREE.Mesh(
+        geometry,
+        new THREE.MeshStandardMaterial({
+            vertexColors: true,
+            side: THREE.DoubleSide
+        })
+    );
+
+    scene.add(ground);
+
+    const grid = new THREE.GridHelper(
+        size,
+        size,
+        0x477b43,
+        0x477b43
+    );
+
+    grid.position.y = -0.02;
+
+    scene.add(grid);
+
+}
+
+
+// ========================================
+// プレイヤー作成
+// ========================================
+
+function makePlayer(name, color) {
+
+    const group = new THREE.Group();
+
+    const body = new THREE.Mesh(
+        new THREE.BoxGeometry(0.8, 1.4, 0.5),
+        new THREE.MeshStandardMaterial({
+            color
+        })
+    );
+
+    body.position.y = 0.8;
+
+    group.add(body);
+
+    const head = new THREE.Mesh(
+        new THREE.BoxGeometry(0.65, 0.65, 0.65),
+        new THREE.MeshStandardMaterial({
+            color: 0xffd1a4
+        })
+    );
+
+    head.position.y = 1.85;
+
+    group.add(head);
+
+    const canvas = document.createElement("canvas");
+
+    canvas.width = 256;
+    canvas.height = 64;
+
+    const ctx = canvas.getContext("2d");
+
+    ctx.fillStyle = "white";
+    ctx.font = "28px Arial";
+    ctx.textAlign = "center";
+
+    ctx.fillText(name, 128, 42);
+
+    const texture = new THREE.CanvasTexture(canvas);
+
+    const label = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+            map: texture
+        })
+    );
+
+    label.position.y = 2.7;
+    label.scale.set(2.2, 0.55, 1);
+
+    group.add(label);
+
+    scene.add(group);
+
+    return group;
+
+}
+
+
+function addPlayer(player) {
+
+    if (!player || !player.id || meshes[player.id]) {
+        return;
+    }
+
+    const palette = [
+        0x1677e8,
+        0xe84b4b,
+        0x27a85a,
+        0xe6a329,
+        0x9b59b6,
+        0x17a2a2
+    ];
+
+    const mesh = makePlayer(
+        player.name,
+        palette[
+            Object.keys(meshes).length % palette.length
+        ]
+    );
+
+    mesh.position.set(
+        player.x,
+        terrainHeight(player.x, player.z),
+        player.z
+    );
+
+    meshes[player.id] = mesh;
+    players[player.id] = player;
+
+    if (player.id === socket.id) {
+        myPlayer = mesh;
+    }
+
+    updatePlayerCount();
+
+}
+
+
+function updatePlayerCount() {
+
+    document.getElementById("playerCount").textContent =
+        "プレイヤー: " +
+        Object.keys(meshes).length +
+        "人";
+
+}
+
+
+// ========================================
+// ブロック生成
+// ========================================
+
+function createWorldBlock(block) {
+
+    if (!block || !block.id) return;
+
+    const key = `${block.x},${block.z}`;
+
+    if (placedBlocks[key]) return;
+
+    const material = new THREE.MeshStandardMaterial({
+
+        color: blockColors[block.id] || 0x888888,
+
+        transparent:
+            block.id === "glass" ||
+            block.id === "water",
+
+        opacity:
+            block.id === "glass" ? 0.45 :
+            block.id === "water" ? 0.65 : 1
+
+    });
+
+    const mesh = new THREE.Mesh(
+        new THREE.BoxGeometry(1, 1, 1),
+        material
+    );
+
+    mesh.position.set(
+        block.x,
+        block.y,
+        block.z
+    );
+
+    scene.add(mesh);
+
+    placedBlocks[key] = mesh;
+
+}
+
+
+// ========================================
+// インベントリ
+// ========================================
+
+function addItem(id) {
+
+    const existing = inventory.find(
+        item => item && item.id === id
+    );
+
+    if (existing) {
+
+        existing.count += 64;
+
+    } else {
+
+        const empty = inventory.findIndex(
+            item => item === null
+        );
+
+        if (empty === -1) {
+
+            document.getElementById("message").textContent =
+                "インベントリがいっぱいです。";
+
+            return;
+
+        }
+
+        inventory[empty] = {
+            id,
+            count: 64
+        };
+
+    }
+
+    renderInventory();
+
+}
+
+
+function renderCreativeItems() {
+
+    const container = document.getElementById("items");
+
+    container.innerHTML = "";
+
+    itemData
+        .filter(item => {
+
+            return (
+                selectedCategory === "all" ||
+                item.category === selectedCategory
+            );
+
+        })
+        .forEach(item => {
+
+            const button = document.createElement("button");
+
+            button.className = "item";
+            button.textContent = item.name;
+
+            button.addEventListener("click", () => {
+
+                addItem(item.id);
+
+                document.getElementById("message").textContent =
+                    item.name + " を追加しました！";
+
+            });
+
+            container.appendChild(button);
+
+        });
+
+}
+
+
+function renderInventory() {
+
+    const slots = document.getElementById("slots");
+
+    slots.innerHTML = "";
+
+    inventory.forEach((item, index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "slot";
+
+        if (index === selectedSlot) {
+            button.classList.add("selected");
+        }
+
+        const definition = itemData.find(
+            data => data.id === item?.id
+        );
+
+        button.textContent = item
+            ? definition.name + " ×" + item.count
+            : "空";
+
+        button.addEventListener("click", () => {
+
+            selectedSlot = index;
+
+            renderInventory();
+
+        });
+
+        slots.appendChild(button);
+
+    });
+
+}
+
+
+function openInventory() {
+
+    inventoryOpen = true;
+
+    document.getElementById("inventory").style.display =
+        "block";
+
+    renderCreativeItems();
+    renderInventory();
+
+}
+
+
+function closeInventory() {
+
+    inventoryOpen = false;
+
+    document.getElementById("inventory").style.display =
+        "none";
+
+}
+
+
+document.getElementById("inventoryButton")
+    .addEventListener("click", openInventory);
+
+document.getElementById("closeInventory")
+    .addEventListener("click", closeInventory);
+
+
+// カテゴリー選択
+
+document.querySelectorAll("#categories button")
+    .forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            selectedCategory = button.dataset.category;
+
+            document.querySelectorAll("#categories button")
+                .forEach(item => {
+                    item.classList.remove("active");
+                });
+
+            button.classList.add("active");
+
+            renderCreativeItems();
+
+        });
+
+    });
+
+
+// ========================================
+// ブロック設置
+// ========================================
+
+function placeSelectedBlock() {
+
+    if (!joined || !myPlayer || inventoryOpen) {
+        return;
+    }
+
+    const item = inventory[selectedSlot];
+
+    if (!item || !blockColors.hasOwnProperty(item.id)) {
+
+        document.getElementById("message").textContent =
+            "設置できるブロックを選んでね。";
+
+        return;
+
+    }
+
+    const x = Math.round(
+        myPlayer.position.x + facing.x * 2
+    );
+
+    const z = Math.round(
+        myPlayer.position.z + facing.z * 2
+    );
+
+    const key = `${x},${z}`;
+
+    if (placedBlocks[key]) {
+
+        document.getElementById("message").textContent =
+            "そこには既にブロックがあります！";
+
+        return;
+
+    }
+
+    const requestId =
+        String(Date.now()) + "-" + (++requestCounter);
+
+    pending[requestId] = {
+        slot: selectedSlot,
+        blockId: item.id
+    };
+
+    socket.emit("placeBlock", {
+
+        blockId: item.id,
+        x,
+        z,
+        requestId
+
+    });
+
+}
+
+
+document.getElementById("placeButton")
+    .addEventListener("click", placeSelectedBlock);
+
+
+// 右クリック
+
+document.getElementById("gameCanvas")
+    .addEventListener("contextmenu", event => {
+        event.preventDefault();
+    });
+
+document.getElementById("gameCanvas")
+    .addEventListener("pointerdown", event => {
+
+        if (event.button === 2) {
+
+            event.preventDefault();
+
+            placeSelectedBlock();
+
+        }
+
+    });
+
+
+// ========================================
+// キーボード
+// ========================================
+
+window.addEventListener("keydown", event => {
+
+    if (!event || typeof event.key !== "string") {
+        return;
+    }
+
+    const key = event.key.toLowerCase();
+
+    if (key === "e" && joined) {
+
+        if (inventoryOpen) {
+            closeInventory();
+        } else {
+            openInventory();
+        }
+
+        return;
+
+    }
+
+    if (inventoryOpen) return;
+
+    if (
+        "wasd".includes(key) ||
+        key.startsWith("arrow")
+    ) {
+        keys[key] = true;
+    }
+
+    if (/^[1-9]$/.test(key)) {
+
+        selectedSlot = Number(key) - 1;
+
+        renderInventory();
+
+    }
+
+    if (key === "p" && !event.repeat) {
+
+        event.preventDefault();
+
+        placeSelectedBlock();
+
+    }
+
+});
+
+
+window.addEventListener("keyup", event => {
+
+    if (event && typeof event.key === "string") {
+
+        keys[event.key.toLowerCase()] = false;
+
+    }
+
+});
+
+
+window.addEventListener("blur", () => {
+
+    Object.keys(keys).forEach(key => {
+        keys[key] = false;
+    });
+
+});
+
+
+// ========================================
+// タッチ操作
+// ========================================
+
+document.querySelectorAll("#controls button")
+    .forEach(button => {
+
+        const key = button.dataset.key;
+
+        button.addEventListener("pointerdown", event => {
+
+            event.preventDefault();
+
+            keys[key] = true;
+
+        });
+
+        [
+            "pointerup",
+            "pointerleave",
+            "pointercancel"
+        ].forEach(type => {
+
+            button.addEventListener(type, () => {
+
+                keys[key] = false;
+
+            });
+
+        });
+
+    });
+
+
+// ========================================
+// ゲームループ
+// ========================================
+
+function animate(time) {
+
+    requestAnimationFrame(animate);
+
+    if (!renderer || !scene || !camera) {
+        return;
+    }
+
+    if (joined && myPlayer && !inventoryOpen) {
+
+        let dx = 0;
+        let dz = 0;
+
+        if (keys.w || keys.arrowup) {
+            dz -= 1;
+        }
+
+        if (keys.s || keys.arrowdown) {
+            dz += 1;
+        }
+
+        if (keys.a || keys.arrowleft) {
+            dx -= 1;
+        }
+
+        if (keys.d || keys.arrowright) {
+            dx += 1;
+        }
+
+        if (dx || dz) {
+
+            const length = Math.hypot(dx, dz);
+
+            dx /= length;
+            dz /= length;
+
+            facing = {
+                x: dx,
+                z: dz
+            };
+
+            myPlayer.position.x += dx * 0.15;
+            myPlayer.position.z += dz * 0.15;
+
+            const half = currentWorld.size / 2;
+
+            myPlayer.position.x = Math.max(
+                -half,
+                Math.min(half, myPlayer.position.x)
+            );
+
+            myPlayer.position.z = Math.max(
+                -half,
+                Math.min(half, myPlayer.position.z)
+            );
+
+            myPlayer.position.y = terrainHeight(
+                myPlayer.position.x,
+                myPlayer.position.z
+            );
+
+            if (time - lastMoveTime > 50) {
+
+                socket.emit("move", {
+
+                    x: myPlayer.position.x,
+                    z: myPlayer.position.z
+
+                });
+
+                lastMoveTime = time;
+
+            }
+
+        }
+
+    }
+
+    if (myPlayer) {
+
+        camera.position.set(
+
+            myPlayer.position.x,
+            myPlayer.position.y + 7,
+            myPlayer.position.z + 9
+
+        );
+
+        camera.lookAt(
+
+            myPlayer.position.x,
+            myPlayer.position.y + 1,
+            myPlayer.position.z
+
+        );
+
+    }
+
+    renderer.render(scene, camera);
+
+}
+
+
+requestAnimationFrame(animate);
+
+
+// ========================================
+// 画面サイズ変更
+// ========================================
+
+window.addEventListener("resize", () => {
+
+    if (!camera || !renderer) return;
+
+    camera.aspect =
+        window.innerWidth / window.innerHeight;
+
+    camera.updateProjectionMatrix();
+
+    renderer.setSize(
+        window.innerWidth,
+        window.innerHeight
+    );
+
+});
+
+
+// ========================================
+// 起動
+// ========================================
+
+loadWorlds();
+
+renderInventory();
+
+</script>
+
+</body>
+</html>
+
+(std_py) haruki@haruki-pc:~/WebGLMultiplayer$ 
